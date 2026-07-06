@@ -1,0 +1,2 @@
+let d=[];fetch("results.json").then(r=>r.json()).then(j=>d=j);
+function search(){let k=document.getElementById("reg").value.trim();let r=d.filter(x=>Object.values(x)[0]==k);let o=document.getElementById("out");if(!r.length){o.innerHTML="No result";return;}let h="<h3>"+r[0][Object.keys(r[0])[1]]+"</h3><table><tr>";Object.keys(r[0]).forEach(c=>h+="<th>"+c+"</th>");h+="</tr>";r.forEach(a=>{h+="<tr>";Object.keys(a).forEach(c=>h+="<td>"+a[c]+"</td>");h+="</tr>"});h+="</table><button onclick=window.print()>Print</button>";o.innerHTML=h;}
